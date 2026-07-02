@@ -3,7 +3,7 @@ import { assets, songsData } from "../assets/assets"
 import  { PlayerContext } from "../context/PlayerContext";
 
 export const Player = () => {
-  const {seekBar, seekBg} = useContext(PlayerContext)
+  const {seekBar, seekBg, playStatus, play, pause} = useContext(PlayerContext)
   return (
     <div className="h-[10%] bg-black flex justify-between items-center text-white px-4">
       <div className="hidden lg:flex items-center gap-4">
@@ -17,7 +17,8 @@ export const Player = () => {
         <div className="flex gap-4">
           <img className="w-4" src={assets.shuffle_icon} alt="" />
           <img className="w-4" src={assets.prev_icon} alt="" />
-          <img className="w-4" src={assets.play_icon} alt="" />
+          <img onClick={play} className="w-4" src={assets.play_icon} alt="" />
+          <img onClick={pause}  className="w-4" src={assets.pause_icon} alt="" />
           <img className="w-4" src={assets.next_icon} alt="" />
           <img className="w-4" src={assets.loop_icon} alt="" />
         </div>
