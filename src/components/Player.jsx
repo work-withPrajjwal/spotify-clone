@@ -3,7 +3,7 @@ import { assets,} from "../assets/assets";
 import { PlayerContext } from "../context/PlayerContext";
 
 export const Player = () => {
-  const { seekBar, seekBg, playStatus, play, pause, track, time } =
+  const { seekBar, next, previous, seekBg, playStatus, play, pause, track, time } =
     useContext(PlayerContext);
   return (
     <div className="h-[10%] bg-black flex justify-between items-center text-white px-4">
@@ -17,7 +17,7 @@ export const Player = () => {
       <div className="flex flex-col items-center gap-1 m-auto">
         <div className="flex gap-4">
           <img className="w-4" src={assets.shuffle_icon} alt="" />
-          <img className="w-4" src={assets.prev_icon} alt="" />
+          <img onClick={previous} className="w-4" src={assets.prev_icon} alt="" />
 
           {playStatus ? (
             <img
@@ -30,7 +30,7 @@ export const Player = () => {
             <img onClick={play} className="w-4" src={assets.play_icon} alt="" />
           )}
 
-          <img className="w-4" src={assets.next_icon} alt="" />
+          <img onClick={next} className="w-4" src={assets.next_icon} alt="" />
           <img className="w-4" src={assets.loop_icon} alt="" />
         </div>
         <div className="flex items-center gap-5">

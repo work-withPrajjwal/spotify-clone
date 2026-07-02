@@ -86,7 +86,8 @@ const PlayerContextProvider = (props) => {
     setTime,
     play,
     pause,
-    playWithId
+    playWithId,
+    next, previous
   };
   return (
     <PlayerContext.Provider value={contextValue}>
